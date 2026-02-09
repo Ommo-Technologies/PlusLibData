@@ -1,0 +1,39 @@
+<PlusConfiguration version="2.3">
+  <DataCollection StartupDelaySec="1.0">
+    <DeviceSet 
+      Name="PlusServer: Ommo Tracking System Test"
+      Description="Test Ommo tracking data collection. Tools are created dynamically when devices connect."
+    />
+    <Device
+      Id="TrackerDevice"
+      Type="Ommo"
+      ToolReferenceFrame="Tracker"
+      AcquisitionRate="100"
+      GrpcAddress="localhost:50051"
+      BadDataThreshold="0.5"
+      DeviceWaitTimeoutSec="30.0"
+      ConnectionDelaySec="2.0"
+      BaseStationStartupDelaySec="15.0"
+      PositionScaleFactor="1000.0">
+      <!-- 
+        GrpcAddress: Optional. gRPC address of the Ommo service (default: "localhost:50051")
+        RequiredDeviceIds: Optional. Comma-separated list of SIU UUIDs. If specified, only these devices will be 
+                           accepted (others are ignored), and recording won't start until all connect.
+        DeviceWaitTimeoutSec: Optional. Timeout in seconds to wait for required devices (default: 30.0).
+        ConnectionDelaySec: Optional. When no RequiredDeviceIds, delay in seconds before starting motor (default: 2.0).
+        BaseStationStartupDelaySec: Optional. Delay in seconds to wait for base station motor spin-up (default: 10.0).
+        BadDataThreshold: Optional. Threshold (0.0-1.0) for bad_data_indicator above which tool is marked 
+                          as out-of-view (default: 0.5). Increase to be more tolerant of marginal tracking quality.
+        
+        Note: Tools are created dynamically when devices connect. Each port on the SIU corresponds to one device.
+        Tool naming (compact for OpenIGTLink): Ommo_<UUID>_P<port>ToTracker (single sensor)
+                                              Ommo_<UUID>_P<port>_S<sensor>ToTracker (multi-sensor)
+      -->
+      <OutputChannels>
+        <OutputChannel Id="TrackerStream">
+          <!-- Tools will be added dynamically to this channel when devices connect -->
+        </OutputChannel>
+      </OutputChannels>
+    </Device>
+  </DataCollection>
+</PlusConfiguration>
